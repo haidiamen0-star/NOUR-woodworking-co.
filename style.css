@@ -1,0 +1,31 @@
+        /* Custom CSS for specific styling that Tailwind classes alone might make complex */
+        .header-link {
+            position: relative;
+            text-decoration: none;
+        }
+        .header-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #D65A5A; /* Using accent-red directly */
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        /* Active state for navigation links */
+        .header-link.active::after, .header-link:hover::after {
+            width: 100%;
+        }
+        /* Icon effect */
+        .icon-circle {
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover .icon-circle {
+            transform: scale(1.05);
+        }
+        /* Hide view by default until routing shows it */
+        .page-view {
+            display: none;
+        }

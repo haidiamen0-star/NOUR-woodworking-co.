@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate-key="logo_nour">NOUR Woodworking Co.</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom Tailwind Configuration for the specific colors and font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-bg': '#F8F6F4', // Light creamy background color (لون خلفية كريمي فاتح)
+                        'dark-text': '#333333',
+                        'accent-red': '#D65A5A', // A shade of red for accents (ظل من الأحمر للعناصر المميزة)
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'], // A more sophisticated font for the logo/titles (خط أكثر أناقة للشعار/العناوين)
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px rgba(0, 0, 0, 0.05)',
+                        'sm-soft': '0 4px 15px rgba(0, 0, 0, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Use Inter font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom CSS for specific styling that Tailwind classes alone might make complex (CSS مخصص لتفاصيل التصميم) */
+        .header-link {
+            position: relative;
+            text-decoration: none;
+        }
+        .header-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #D65A5A; /* Using accent-red directly */
+            position: absolute;
+            bottom: -5px;
+            /* Adjust positioning for LTR/RTL (تعديل التموضع لـ LTR/RTL) */
+            left: 0; 
+            transition: width 0.3s ease;
+        }
+        /* Active state for navigation links (حالة النشاط لروابط التنقل) */
+        .header-link.active::after, .header-link:hover::after {
+            width: 100%;
+        }
+        /* Icon effect (تأثير الأيقونة) */
+        .icon-circle {
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover .icon-circle {
+            transform: scale(1.05);
+        }
+        /* Hide view by default until routing shows it (إخفاء العرض افتراضياً حتى يظهر عند التوجيه) */
+        .page-view {
+            display: none;
+        }
+        /* Style for RTL content (نمط لمحتوى RTL) */
+        body.rtl {
+            direction: rtl;
+            text-align: right;
+        }
+        body.rtl .header-link::after {
+            left: auto;
+            right: 0; /* Align underline to the right in RTL (محاذاة التسطير إلى اليمين) */
+        }
+        /* Aligning the navigation links correctly in RTL (محاذاة روابط التنقل بشكل صحيح في RTL) */
+        body.rtl #main-nav {
+             display: flex;
+             flex-direction: row-reverse; /* Reversing the order of nav items */
+             justify-content: flex-start;
+        }
+    </style>
+</head>
+<body class="font-sans bg-primary-bg text-dark-text min-h-screen">
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-10 bg-primary-bg/95 backdrop-blur-sm shadow-sm-soft">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center relative">
+            
+            <!-- Language Button (زر اللغة) -->
+            <!-- Note: The button text will be "English" when the current page language is Arabic, and "العربية" when the current page language is English. -->
+            <button id="lang-toggle-btn" class="absolute top-4 left-4 p-2 bg-dark-text text-white text-xs font-medium uppercase rounded-lg hover:bg-accent-red transition md:relative md:top-0 md:left-0 order-first md:order-last">
+                English
+            </button>
+            
+            <!-- Logo -->
+            <div class="text-xl font-serif font-bold tracking-wider mx-auto md:mx-0">
+                <a href="#/home" class="text-dark-text hover:text-dark-text no-underline">
+                    <span class="text-2xl block leading-none" data-translate-key="logo_nour">NOUR</span>
+                    <span class="text-xs tracking-widest uppercase block mt-[-4px]" data-translate-key="logo_subtitle">Woodworking Co.</span>
+                </a>
+            </div>
+            
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest" id="main-nav">
+                <!-- Data attributes used for routing and translation (سمات البيانات المستخدمة للتوجيه والترجمة) -->
+                <a href="#/home" class="header-link route-link" data-route="home" data-translate-key="nav_home">Home</a>
+                <a href="#/portfolio" class="header-link route-link" data-route="portfolio" data-translate-key="nav_portfolio">Portfolio</a>
+                <a href="#/about" class="header-link route-link" data-route="about" data-translate-key="nav_about">About</a>
+                <a href="#/contact" class="header-link route-link" data-route="contact" data-translate-key="nav_contact">Contact</a>
+            </nav>
+            
+            <!-- Mobile Menu Button (Placeholder) -->
+            <button class="md:hidden p-2 text-dark-text">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="app-container">
+
+        <!-- HOME VIEW (عرض الصفحة الرئيسية) -->
+        <div id="home-view" class="page-view">
+            <!-- Hero Section (قسم البطل/الصورة الرئيسية) -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-12">
+                <!-- Placeholder for the main wooden table image (صورة وهمية للطاولة الخشبية) -->
+                <div class="relative rounded-lg overflow-hidden shadow-xl aspect-video w-full">
+                    <img src="New folder\٢٠٢٥١٢٠٨_١٢٥٣٣٠.jpg" 
+                         alt="A beautifully crafted wooden dining table." 
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.01]"/>
+                </div>
+            </section>
+
+            <!-- Feature Blocks / Differentiators (ميزاتنا) -->
+            <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Feature 1: Quality Craftsmanship (جودة الحرفية) -->
+                    <div class="feature-card flex flex-col items-center p-4">
+                        <div class="icon-circle mb-4 p-3 border-2 border-dark-text rounded-full inline-block">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            </svg>
+                        </div>
+                        <p class="font-medium uppercase tracking-wider text-sm" data-translate-key="feat_quality">Quality Craftsmanship</p>
+                    </div>
+                    
+                    <!-- Feature 2: Bespoke Designs (تصاميم حسب الطلب) -->
+                    <div class="feature-card flex flex-col items-center p-4">
+                        <div class="icon-circle mb-4 p-3 border-2 border-dark-text rounded-full inline-block">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                            </svg>
+                        </div>
+                        <p class="font-medium uppercase tracking-wider text-sm" data-translate-key="feat_design">Bespoke Designs</p>
+                    </div>
+
+                    <!-- Feature 3: Sustainable Materials (مواد مستدامة) -->
+                    <div class="feature-card flex flex-col items-center p-4">
+                        <div class="icon-circle mb-4 p-3 border-2 border-dark-text rounded-full inline-block">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                            </svg>
+                        </div>
+                        <p class="font-medium uppercase tracking-wider text-sm" data-translate-key="feat_sustain">Sustainable Materials</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Projects Section (مشاريع مميزة) -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <h2 class="text-xl font-serif font-semibold text-center mb-10 border-b-2 border-dark-text/30 pb-2 inline-block uppercase tracking-widest" data-translate-key="section_featured">Featured Projects</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Project Card 1 -->
+                    <div class="group relative rounded-lg overflow-hidden shadow-soft cursor-pointer">
+                        <img src="New folder\٢٠٢٥١٢٠٨_١٢٥٥٣٣.jpg" alt="Project 1" class="w-full h-auto object-cover transition duration-300 group-hover:scale-[1.05]"/>
+                        <div class="absolute inset-0 bg-dark-text/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <p class="text-white text-lg font-bold tracking-wider" data-translate-key="project_1_name"></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Project Card 2 -->
+                    <div class="group relative rounded-lg overflow-hidden shadow-soft cursor-pointer">
+                        <img src="New folder\New folder (2)\٢٠٢٥١٢٠٨_١٢٥٣٣٠.jpg" alt="Project 2" class="w-full h-auto object-cover transition duration-300 group-hover:scale-[1.05]"/>
+                        <div class="absolute inset-0 bg-dark-text/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <p class="text-white text-lg font-bold tracking-wider" data-translate-key="project_2_name"></p>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 3 -->
+                    <div class="group relative rounded-lg overflow-hidden shadow-soft cursor-pointer">
+                        <img src="New folder\bk\٢٠٢٥١٢٠٨_١٢٥٣٣٠.jpg" alt="Project 3" class="w-full h-auto object-cover transition duration-300 group-hover:scale-[1.05]"/>
+                        <div class="absolute inset-0 bg-dark-text/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <p class="text-white text-lg font-bold tracking-wider" data-translate-key="project_3_name"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section (قسم الخدمات) -->
+            <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+                <h2 class="text-xl font-serif font-semibold text-center mb-10 border-b-2 border-dark-text/30 pb-2 inline-block uppercase tracking-widest" data-translate-key="section_services">Our Services</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Service 1: Custom Furniture (أثاث مخصص) -->
+                    <div class="flex flex-col items-center p-6 border border-dark-text/10 rounded-xl bg-white/50 shadow-sm-soft hover:shadow-soft transition-shadow">
+                        <div class="mb-4 p-4 border-2 border-dark-text rounded-full inline-block">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-dark-text" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                        </div>
+                        <p class="font-medium uppercase tracking-wider text-sm mt-2" data-translate-key="service_custom">Custom Furniture</p>
+                    </div>
+                    
+                    <!-- Service 2: Wood Repairs (إصلاحات الخشب) -->
+                    <div class="flex flex-col items-center p-6 border border-dark-text/10 rounded-xl bg-white/50 shadow-sm-soft hover:shadow-soft transition-shadow">
+                        <div class="mb-4 p-4 border-2 border-dark-text rounded-full inline-block">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-dark-text" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </div>
+                        <p class="font-medium uppercase tracking-wider text-sm mt-2" data-translate-key="service_repairs">Wood Repairs</p>
+                    </div>
+
+                    <!-- Service 3: Installation (التركيب) -->
+                    <div class="flex flex-col items-center p-6 border border-dark-text/10 rounded-xl bg-white/50 shadow-sm-soft hover:shadow-soft transition-shadow">
+                        <div class="mb-4 p-4 border-2 border-dark-text rounded-full inline-block">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-dark-text" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.262 3.018-.732z" />
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </div>
+                        <p class="font-medium uppercase tracking-wider text-sm mt-2" data-translate-key="service_install">Installation</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Client Testimonials Section (شهادات العملاء) -->
+            <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+                 <h2 class="text-xl font-serif font-semibold text-center mb-10 border-b-2 border-dark-text/30 pb-2 inline-block uppercase tracking-widest" data-translate-key="section_testimonials">Client Testimonials</h2>
+
+                 <div class="relative flex items-center justify-center">
+                     <button class="absolute left-0 p-3 rounded-full hover:bg-dark-text/10 transition" aria-label="Previous Testimonial">
+                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                         </svg>
+                     </button>
+                     <div class="max-w-lg p-6 bg-white rounded-lg shadow-lg italic">
+                        <span data-translate-key="test_quote">"NOUR Woodworking Co. provided stunning custom cabinets and the installation was flawless. True professionals!"</span>
+                        <p class="not-italic font-medium mt-4" data-translate-key="test_name">- ELIJAH OGDEN, Homeowner</p>
+                     </div>
+                     <button class="absolute right-0 p-3 rounded-full hover:bg-dark-text/10 transition" aria-label="Next Testimonial">
+                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                         </svg>
+                     </button>
+                 </div>
+            </section>
+        </div>
+        <!-- END HOME VIEW -->
+
+
+        <!-- PORTFOLIO VIEW (عرض أعمالنا) -->
+        <div id="portfolio-view" class="page-view">
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 text-center">
+                <h1 class="text-4xl font-serif font-bold mb-4 tracking-wider" data-translate-key="port_title">Our Portfolio</h1>
+                <p class="text-lg text-dark-text/70 max-w-2xl mx-auto mb-16" data-translate-key="port_subtitle">Explore the finest examples of our craftsmanship, from bespoke furniture to complex installations.</p>
+
+                <!-- Portfolio Grid (شبكة المشاريع) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project 1 -->
+                    <div class="group relative rounded-lg overflow-hidden shadow-soft cursor-pointer col-span-1">
+                        <img src="New folder\1764765476098.jpg"  class="w-full h-auto object-cover transition duration-300 group-hover:scale-[1.05]"/>
+                        <div class="p-4 bg-white/80 absolute bottom-0 w-full backdrop-blur-sm">
+                            <h3 class="font-bold text-lg" data-translate-key="port_proj1_title">The Modern Desk</h3>
+                            <p class="text-sm text-dark-text/70" data-translate-key="port_proj1_desc">Residential Office, 2024</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 2 -->
+                    <div class="group relative rounded-lg overflow-hidden shadow-soft cursor-pointer col-span-1">
+                        <img src="New folder\Gemini_Generated_Image_ruicnaruicnaruic.png" class="w-full h-auto object-cover transition duration-300 group-hover:scale-[1.05]"/>
+                        <div class="p-4 bg-white/80 absolute bottom-0 w-full backdrop-blur-sm">
+                            <h3 class="font-bold text-lg" data-translate-key="port_proj2_title">Bespoke Kitchen</h3>
+                            <p class="text-sm text-dark-text/70" data-translate-key="port_proj2_desc">Full Home Renovation, 2023</p>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="group relative rounded-lg overflow-hidden shadow-soft cursor-pointer col-span-1">
+                        <img src="New folder\1764765733093.jpg"  class="w-full h-auto object-cover transition duration-300 group-hover:scale-[1.05]"/>
+                        <div class="p-4 bg-white/80 absolute bottom-0 w-full backdrop-blur-sm">
+                            <h3 class="font-bold text-lg" data-translate-key="port_proj3_title">Retail Fit-Out</h3>
+                            <p class="text-sm text-dark-text/70" data-translate-key="port_proj3_desc">Commercial Space, 2024</p>
+                        </div>
+                    </div>
+
+                     <!-- Project 4 -->
+                    <div class="group relative rounded-lg overflow-hidden shadow-soft cursor-pointer col-span-1">
+                        <img src="New folder\1764766143928.jpg" alt="Custom Library Shelves" class="w-full h-auto object-cover transition duration-300 group-hover:scale-[1.05]"/>
+                        <div class="p-4 bg-white/80 absolute bottom-0 w-full backdrop-blur-sm">
+                            <h3 class="font-bold text-lg" data-translate-key="port_proj4_title">Home Library</h3>
+                            <p class="text-sm text-dark-text/70" data-translate-key="port_proj4_desc">Residential Custom Shelving, 2023</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 5 -->
+                    <div class="group relative rounded-lg overflow-hidden shadow-soft cursor-pointer col-span-1">
+                        <img src="New folder\1764766001999.jpg" class="w-full h-auto object-cover transition duration-300 group-hover:scale-[1.05]"/>
+                        <div class="p-4 bg-white/80 absolute bottom-0 w-full backdrop-blur-sm">
+                            <h3 class="font-bold text-lg" data-translate-key="port_proj5_title">Garden Seating</h3>
+                            <p class="text-sm text-dark-text/70" data-translate-key="port_proj5_desc">Exterior Furniture Design, 2024</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 6 -->
+                    <div class="group relative rounded-lg overflow-hidden shadow-soft cursor-pointer col-span-1">
+                        <img src="New folder\Screenshot_٢٠٢٥١٢٠٩_١١٠١٤٢_YouCam Perfect.jpg" class="w-full h-auto object-cover transition duration-300 group-hover:scale-[1.05]"/>
+                        <div class="p-4 bg-white/80 absolute bottom-0 w-full backdrop-blur-sm">
+                            <h3 class="font-bold text-lg" data-translate-key="port_proj6_title">Hotel Lobby Paneling</h3>
+                            <p class="text-sm text-dark-text/70" data-translate-key="port_proj6_desc">Commercial Interior, 2025</p>
+                        </div>
+                    </div>
+                    
+                    <div class="group relative rounded-lg overflow-hidden shadow-soft cursor-pointer col-span-1">
+                        <img src="New folder\1765267142037.jpg" class="w-full h-auto object-cover transition duration-300 group-hover:scale-[1.05]"/>
+                        <div class="p-4 bg-white/80 absolute bottom-0 w-full backdrop-blur-sm">
+                            <h3 class="font-bold text-lg" data-translate-key="port_proj7_title">Garden Seating</h3>
+                            <p class="text-sm text-dark-text/70" data-translate-key="port_proj7_desc">Exterior Furniture Design, 2024</p>
+                        </div>
+                    </div>
+                     
+                    <div class="group relative rounded-lg overflow-hidden shadow-soft cursor-pointer col-span-1">
+                        <img src="New folder\Gemini_Generated_Image_mxqx0dmxqx0dmxqx.png" class="w-full h-auto object-cover transition duration-300 group-hover:scale-[1.05]"/>
+                        <div class="p-4 bg-white/80 absolute bottom-0 w-full backdrop-blur-sm">
+                            <h3 class="font-bold text-lg" data-translate-key="port_proj8_title">Garden Seating</h3>
+                            <p class="text-sm text-dark-text/70" data-translate-key="port_proj8_desc">Exterior Furniture Design, 2024</p>
+                        </div>
+                    </div>
+                
+                    <div class="group relative rounded-lg overflow-hidden shadow-soft cursor-pointer col-span-1">
+                        <img src="New folder\Gemini_Generated_Image_l0hizwl0hizwl0hi.png" class="w-full h-auto object-cover transition duration-300 group-hover:scale-[1.05]"/>
+                        <div class="p-4 bg-white/80 absolute bottom-0 w-full backdrop-blur-sm">
+                            <h3 class="font-bold text-lg" data-translate-key="port_proj9_title">Garden Seating</h3>
+                            <p class="text-sm text-dark-text/70" data-translate-key="port_proj9_desc">Exterior Furniture Design, 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- END PORTFOLIO VIEW -->
+
+        <!-- ABOUT VIEW (عرض من نحن) -->
+        <div id="about-view" class="page-view max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 text-center">
+            <h1 class="text-4xl font-serif font-bold mb-4 tracking-wider" data-translate-key="about_title">Our Story</h1>
+            <p class="text-lg text-dark-text/70 max-w-2xl mx-auto mb-16" data-translate-key="about_subtitle">
+                Welcome to NOUR, where passion meets precision. For over two decades, we've dedicated ourselves to crafting wood pieces that stand the test of time, marrying traditional techniques with modern aesthetics.
+            </p>
+            <img src="New folder\Gemini_Generated_Image_n36b8qn36b8qn36b.png" alt="Our Workshop" class="rounded-lg shadow-xl mb-8 w-full">
+            <h3 class="text-2xl font-serif font-semibold mb-4" data-translate-key="about_tagline">Crafting a legacy in Wood.</h3>
+            <p class="mb-4" data-translate-key="about_p1">
+                Our team is a collective of master craftspeople committed to sustainable sourcing and bespoke design. We don't just build furniture; we craft legacies. Every piece of wood is treated with respect, ensuring that its natural beauty is highlighted in the final product.
+            </p>
+            <a href="#/contact" class="inline-block mt-4 py-3 px-8 bg-dark-text text-white text-sm font-medium uppercase rounded-full tracking-wider hover:bg-accent-red transition" data-translate-key="about_cta">Get in Touch</a>
+        </div>
+        <!-- END ABOUT VIEW -->
+        
+        <!-- CONTACT VIEW (عرض اتصل بنا) -->
+        <div id="contact-view" class="page-view max-w-xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 text-center">
+            <h1 class="text-4xl font-serif font-bold mb-8 tracking-wider" data-translate-key="contact_title">Contact Us</h1>
+            <p class="text-lg text-dark-text/70 mb-8" data-translate-key="contact_subtitle">Ready to start your project? Fill out the form below or call us directly.</p>
+            <form class="space-y-6 bg-white p-8 rounded-xl shadow-soft">
+                <div>
+                    <input type="text" data-translate-placeholder-key="contact_name_placeholder" placeholder="Your Name" class="w-full p-3 border border-dark-text/20 rounded-lg focus:border-accent-red focus:ring-1 focus:ring-accent-red transition">
+                </div>
+                <div>
+                    <input type="email" data-translate-placeholder-key="contact_email_placeholder" placeholder="Your Email" class="w-full p-3 border border-dark-text/20 rounded-lg focus:border-accent-red focus:ring-1 focus:ring-accent-red transition">
+                </div>
+                <div>
+                    <textarea data-translate-placeholder-key="contact_details_placeholder" placeholder="Your Project Details..." rows="5" class="w-full p-3 border border-dark-text/20 rounded-lg focus:border-accent-red focus:ring-1 focus:ring-accent-red transition"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 bg-dark-text text-white text-sm font-medium uppercase rounded-full tracking-wider hover:bg-accent-red transition" data-translate-key="contact_send">Send Message</button>
+            </form>
+            <p class="mt-8 text-sm text-dark-text/70" data-translate-key="contact_info">Phone:+963 11 5443583 |phone:+963 11 5411941<br> cell phone: +963 936 140362 | Email: abdelnour.h@yahoo.com <br>Address: Bab Toma St.<br> Damascus_syria</p>
+        </div>
+        <!-- END CONTACT VIEW -->
+    </main>
+
+    <!-- Footer (التذييل) -->
+    <footer class="bg-dark-text text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+            
+            <!-- Left: Logo & Social -->
+            <div class="mb-6 md:mb-0">
+                <div class="text-2xl font-serif font-bold tracking-wider mb-2" data-translate-key="logo_nour_footer">NOUR Woodworking Co.</div>
+                <div class="flex space-x-4 justify-center md:justify-start">
+                    <!-- Social Icons (Placeholder using SVG) -->
+                       <a href="https://www.instagram.com/nour_woodworking_co?igsh=MWdoOGxxcGVkYWJwbQ==" target="_blank" aria-label="Instagram" class="hover:text-accent-red transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor"  viewBox="0 0 24 24"><path d="M12 2c2.715 0 3.056.01 4.123.061 1.066.05 1.791.217 2.427.465.667.245 1.258.653 1.832 1.227.574.575.982 1.166 1.227 1.832.248.636.415 1.361.465 2.428.051 1.066.061 1.407.061 4.123s-.01 3.056-.061 4.123c-.05 1.066-.217 1.791-.465 2.427-.245.667-.653 1.258-1.227 1.832-.575.574-1.166.982-1.832 1.227-.636.248-1.361.415-2.428.465-1.066.051-1.407.061-4.123.061s-3.056-.01-4.123-.061c-1.066-.05-1.791-.217-2.427-.465-.667-.245-1.258-.653-1.832-1.227-.574-.575-.982-1.166-1.227-1.832-.248-.636-.415-1.361-.465-2.428-.051-1.066-.061-1.407-.061-4.123s.01-3.056.061-4.123c.05-1.066.217-1.791.465-2.427.245-.667.653-1.258 1.227-1.832.575-.574 1.166-.982 1.832-1.227.636-.248 1.361-.415 2.428-.465C8.944 2.01 9.285 2 12 2zm0 3.635c-3.132 0-5.665 2.533-5.665 5.665s2.533 5.665 5.665 5.665 5.665-2.533 5.665-5.665-2.533-5.665-5.665-5.665zm0 9.278c-2.028 0-3.665-1.637-3.665-3.665s1.637-3.665 3.665-3.665 3.665 1.637 3.665 3.665-1.637 3.665-3.665 3.665zm5.552-7.859c-.484 0-.877.393-.877.877s.393.877.877.877.877-.393.877-.877-.393-.877-.877-.877z"/></svg>
+                    </a>
+        
+                    <a href="https://www.facebook.com/share/17eNVgRzJn/" aria-label="Facebook" target="_blank" class="hover:text-accent-red transition">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.325v21.351C0 23.403.597 24 1.325 24h11.495v-9.294H9.691v-3.622h3.129V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.796.715-1.796 1.763v2.312h3.587l-.467 3.622h-3.12V24h6.116C23.403 24 24 23.403 24 22.676V1.325C24 .597 23.403 0 22.675 0z"/>
+  </svg>
+</a>
+
+<a href="https://wa.me/+963936140362" aria-label="WhatsApp" class="hover:text-accent-red transition" target="_blank">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M12.001 2.002c-5.523 0-10 4.477-10 10 0 1.77.465 3.497 1.348 5.02L2 22l5.09-1.33c1.46.8 3.1 1.22 4.91 1.22 5.523 0 10-4.477 10-10s-4.477-10-10-10zm0 18c-1.64 0-3.17-.43-4.52-1.25l-.32-.19-3.02.79.81-2.95-.21-.34c-.84-1.38-1.28-2.96-1.28-4.56 0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.36-5.64c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.42-1.34-1.66-.14-.24-.01-.38.11-.5.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.48-.4-.42-.54-.42-.14 0-.3-.02-.46-.02s-.42.06-.64.3c-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.52.58.18 1.1.16 1.52.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/>
+  </svg>
+</a>
+                </div>
+            </div>
+
+            <!-- Right: Copyright and other links -->
+            <div class="text-xs space-y-2">
+                <p data-translate-key="footer_copyright">&copy; 2025 NOUR Woodworking Co. All rights reserved.</p>
+                <div class="space-x-4">
+                    <a href="#" class="hover:text-accent-red transition" data-translate-key="footer_privacy">Privacy Policy</a>
+                    <a href="#" class="hover:text-accent-red transition" data-translate-key="footer_terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // كائن يحتوي على جميع النصوص المترجمة (Object containing all translated texts)
+        const translations = {
+            en: {
+                nav_home: 'Home',
+                nav_portfolio: 'Products',
+                nav_about: 'About',
+                nav_contact: 'Contact',
+                logo_nour: 'NOUR',
+                logo_subtitle: 'Woodworking Co.',
+                logo_nour_footer: 'NOUR Woodworking Co.',
+                feat_quality: 'Quality Craftsmanship',
+                feat_design: 'Bespoke Designs',
+                feat_sustain: 'Sustainable Materials',
+                section_featured: 'Featured Projects',
+                project_1_name: '',
+                project_2_name: '',
+                project_3_name: '',
+                section_services: 'Our Services',
+                service_custom: 'Custom Furniture',
+                service_repairs: 'Wood Repairs',
+                service_install: 'manufacturing',
+                section_testimonials: 'Client Testimonials',
+                test_quote: '"NOUR Woodworking Co. provided stunning custom cabinets and the installation was flawless. True professionals!"',
+                test_name: '- ELIJAH OGDEN, Homeowner',
+                port_title: 'Our Products',
+                port_subtitle: 'We import the best products (quality& competetive prices) from companies in the whole world.',
+                port_proj1_title: 'HPL',
+                port_proj1_desc: 'High pressure laminete. Morino(India)',
+                port_proj2_title: 'PVC Edge Banding',
+                port_proj2_desc: 'NOUR Co.',
+                port_proj3_title: ' Hot Melt Adhesives Glue',
+                port_proj3_desc: 'PVC EDGE BANDING ,[COLLANTI CONCORDE]Co. Exelusive Distributor in Syria',
+                port_proj4_title: 'MDF',
+                port_proj4_desc: '(UV, High Gloss,Melamine, HPL)',
+                port_proj5_title: 'POSTFORMING',
+                port_proj5_desc: 'All colors and sizes',
+                port_proj6_title: 'Kitchens Cabinets Doors',
+                port_proj6_desc: 'All designs',
+                port_proj7_title: 'Kitchens',
+                port_proj7_desc: 'Design and installation all types of kitchens',
+                port_proj8_title: 'Offices and Decorations',
+                port_proj8_desc: 'Design and installation all types of Offices and Decorations',
+                port_proj9_title: 'Bedrooms and Dining Tables',
+                port_proj9_desc: 'Design and installation all types of Bedrooms and Dining Tables',
+                about_title: 'Our Story',
+                about_subtitle: 'Abdel Nour Company was founded more than eighty years ago by Mr George Abdel Nour in Bab Touma St (Damascus), becoming one of the pioneering companies specializing in importing the finest types of wood, HPL (Formica), and Woodworking, and providing them to the Syrian market with exceptional quality. More than twenty years ago, the legacy of experience and craftsmanship was passed on to Mr Hani Abdel Nour who continued to build upon this strong heritage developing the company to keep pace with modern times while preserving its core values of quality precision and commitment.We do not just offer wood we offer a long history of trust and excellence .We are a legacy with roots and a heritage crafted to endure.',
+                about_tagline: 'Crafting a legacy in Wood.',
+                about_p1: 'Our team is a collective of master craftspeople committed to sustainable sourcing and bespoke design. We don\'t just build furniture; we craft legacies. Every piece of wood is treated with respect, ensuring that its natural beauty is highlighted in the final product.',
+                about_cta: 'Get in Touch',
+                contact_title: 'Contact Us',
+                contact_subtitle: 'Ready to start your project? Fill out the form below or call us directly.',
+                contact_name_placeholder: 'Your Name',
+                contact_email_placeholder: 'Your Email',
+                contact_details_placeholder: 'Your Project Details...',
+                contact_send: 'Send Message',
+                contact_info: 'Phone:+963 11 5443583 |phone:+963 11 5411941 cell phone: +963 936 140362 | Email: abdelnour.h@yahoo.com Address: Bab Toma St. Damascus_syria',
+                footer_copyright: '&copy; 2025 NOUR Woodworking Co. All rights reserved.',
+                footer_privacy: 'Privacy Policy',
+                footer_terms: 'Terms of Service'
+            },
+            ar: {
+                nav_home: 'الرئيسية',
+                nav_portfolio: 'منتجاتنا',
+                nav_about: 'من نحن',
+                nav_contact: 'اتصل بنا',
+                logo_nour: 'NOUR',
+                logo_subtitle: 'لتجارة الأخشاب',
+                logo_nour_footer: 'شركة نُور لتجارة الأخشاب.',
+                feat_quality: 'جودة الحرفية',
+                feat_design: 'تصاميم حسب الطلب',
+                feat_sustain: 'مواد مستدامة',
+                section_featured: 'مشاريع مميزة',
+                project_1_name: '',
+                project_2_name: '',
+                project_3_name: '',
+                section_services: 'خدماتنا',
+                service_custom: 'أثاث مخصص',
+                service_repairs: 'إصلاحات الخشب',
+                service_install: 'التركيب',
+                section_testimonials: 'شهادات العملاء',
+                test_quote: '"قدمت شركة نُور لنجارة الأخشاب خزائن مخصصة مذهلة وكان التركيب بدون أي أخطاء. محترفون حقيقيون!"',
+                test_name: '- إيليا أوجدن، صاحب منزل',
+                port_title: 'منتجاتنا',
+                port_subtitle: 'افضل المنتجات  من حيث (الجودة و السعر المنافس ) المستوردة من كافة الشركات العالمية',
+                port_proj1_title: 'ألواح  فورميكا ',
+                port_proj1_desc: ' مبيع كافة الالوان و النهايات ( حراري + عادي) مصدر هندي شركة مورينو',
+                port_proj2_title: 'PVC حرف تقشيط',
+                port_proj2_desc: 'كافة الألوان والقياسات',
+                port_proj3_title: 'PVC غراء لصق  حرف تقشيط ',
+                port_proj3_desc:'موزع حصري جميع منتجات كونكورد الايطالية',
+                port_proj4_title:' الواح MDF خام+ ملبس',
+                port_proj4_desc: ' فورميكا,هاي غلوس ,UV,ميلامين',
+                port_proj5_title: 'درف لف فورميكا ',
+                port_proj5_desc: 'كافة الالوان و القياسات',
+                port_proj6_title:'درف مطبخ',
+                port_proj6_desc: 'مبيع كافة أنواع درف المطابخ ',
+                port_proj7_title:'مطابخ',
+                port_proj7_desc: 'تصميم و تركيب كافة أنواع المطابخ',
+                port_proj8_title:'مكاتب و ديكورات ',
+                port_proj8_desc: 'تصميم و تركيب كافة أنواع المكاتب و الديكورات',
+                port_proj9_title:'غرف نوم و طاولات سفرة',
+                port_proj9_desc: 'تصميم و تركيب كافة أنواع غرف النوم و طاولات السفرة',
+                about_title: 'قصتنا',
+                about_subtitle:'تأسست شركة (عبد النور) قبل أكثر من ثمانين عامًا على يد السيد جورج عبد النور في منطقة باب توما (دمشق) لتصبح إحدى أكبر الشركات الرائدة المتخصصة في استيراد أجود أنواع الأخشاب والفورميكا ومستلزمات النجارة وتوفيرها للسوق السورية بجودة استثنائية, وقبل أكثر من عشرين عامًا انتقلت خبرة الشركة وحرفيتها إلى السيد هاني عبد النور الذي واصل البناء على هذا الإرث العريق وطوّر الشركة لتواكب العصر الحديث مع الحفاظ على قيمها الأساسية المتمثلة في الجودة والدقة والالتزام و الصدق , نحن لا نقدم مجرد أخشاب بل نقدم تاريخًا طويلًا من الثقة والتميز. (شركة هاني عبد النور ,أصل لها جذور )',
+                about_tagline: 'صناعة إرث في الخشب.',
+                about_p1: 'فريقنا عبارة عن مجموعة من الحرفيين المهرة الملتزمين بالمصادر المستدامة والتصاميم المخصصة. نحن لا نصنع الأثاث فحسب؛ بل نصنع إرثاً. يتم التعامل مع كل قطعة خشب باحترام، لضمان تسليط الضوء على جمالها الطبيعي في المنتج النهائي.',
+                about_cta: 'تواصل معنا',
+                contact_title: 'اتصل بنا',
+                contact_subtitle: 'هل أنت مستعد لبدء مشروعك؟ املأ النموذج أدناه أو اتصل بنا مباشرة.',
+                contact_name_placeholder: 'اسمك',
+                contact_email_placeholder: 'بريدك الإلكتروني',
+                contact_details_placeholder: 'تفاصيل مشروعك...',
+                contact_send: 'إرسال رسالة',
+                contact_info: 'Phone:+963 11 5443583 | phone:+963 11 5411941 | cell phone: +963 936 140362 | Email: abdelnour.h@yahoo.com Address: Bab Toma St. Damascus_syria',
+                footer_copyright: 'شركة نُور لتجارة الأخشاب. جميع الحقوق محفوظة.',
+                footer_privacy: 'سياسة الخصوصية',
+                footer_terms: 'شروط الخدمة'
+            }
+        };
+
+        let currentLang = 'ar'; // اللغة الافتراضية هي العربية (Default language is Arabic)
+
+        /**
+         * تحديث جميع النصوص في الصفحة بناءً على اللغة المحددة
+         * Updates all texts on the page based on the selected language
+         * @param {string} lang 'en' or 'ar'
+         */
+        function updateLanguage(lang) {
+            const langData = translations[lang];
+            const isRTL = lang === 'ar';
+            const body = document.body;
+
+            // 1. تحديث اتجاه النص في الجسم (Update text direction on body)
+            body.classList.toggle('rtl', isRTL);
+            body.setAttribute('lang', lang);
+
+            // 2. تحديث جميع العناصر ذات سمة الترجمة (Update all elements with translation attribute)
+            document.querySelectorAll('[data-translate-key]').forEach(element => {
+                const key = element.getAttribute('data-translate-key');
+                if (langData[key]) {
+                    element.textContent = langData[key];
+                }
+            });
+
+            // 3. تحديث عناصر placeholder في حقول الإدخال (Update placeholder elements in input fields)
+            document.querySelectorAll('[data-translate-placeholder-key]').forEach(element => {
+                const key = element.getAttribute('data-translate-placeholder-key');
+                if (langData[key]) {
+                    element.setAttribute('placeholder', langData[key]);
+                }
+            });
+
+            // 4. تحديث نص زر التبديل (Update the toggle button text)
+            const langBtn = document.getElementById('lang-toggle-btn');
+            langBtn.textContent = isRTL ? 'English' : 'العربية';
+            
+            currentLang = lang;
+
+            // إعادة توجيه الروابط عند تغيير الاتجاه (Re-handle links when direction changes)
+            handleRoute();
+        }
+
+        /**
+         * تبديل اللغة الحالية (Toggle the current language)
+         */
+        function toggleLanguage() {
+            const newLang = currentLang === 'en' ? 'ar' : 'en';
+            updateLanguage(newLang);
+        }
+
+        // --- Router Logic (منطق التوجيه) ---
+
+        function handleRoute() {
+            // Get the current hash from the URL, defaulting to '/home'
+            let route = window.location.hash.slice(1) || '/home';
+            route = route.toLowerCase().replace('/', ''); // Clean up hash: #/portfolio -> portfolio
+
+            // Get all view elements and hide them
+            document.querySelectorAll('.page-view').forEach(view => {
+                view.style.display = 'none';
+            });
+
+            // Show the current view
+            const currentView = document.getElementById(route + '-view');
+            if (currentView) {
+                currentView.style.display = 'block';
+            } else {
+                // Default fallback to home if route is invalid (e.g., #/products)
+                document.getElementById('home-view').style.display = 'block';
+                route = 'home';
+            }
+
+            // Update active state in navigation
+            document.querySelectorAll('.route-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-route') === route) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Scroll to top when routing
+            window.scrollTo(0, 0);
+        }
+
+        // Listen for hash changes (when user clicks a link or uses back/forward buttons)
+        window.addEventListener('hashchange', handleRoute);
+
+        // Run on initial load and setup event listener (تشغيل عند التحميل الأولي وإعداد مستمع الأحداث)
+        window.onload = function() {
+            // Set up language toggle listener (إعداد مستمع تبديل اللغة)
+            document.getElementById('lang-toggle-btn').addEventListener('click', toggleLanguage);
+            
+            // Set initial hash route
+            if (!window.location.hash) {
+                window.location.hash = '#/home';
+            }
+
+            // Apply initial language and route (تطبيق اللغة والمسار الأولي)
+            // Note: We use the default 'ar' set at the top.
+            updateLanguage(currentLang); 
+            handleRoute();
+        }
+    </script>
+
+</body>
+</html>
